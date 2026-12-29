@@ -67,4 +67,8 @@ The tests read files that Roblox Studio wrote, compare the binary reader with St
 
 `src/reflection.js` holds enum names. To refresh it for a new Studio version, run `node scripts/gen-reflection.js` with `database.json` from [rbx-dom](https://github.com/rojo-rbx/rbx-dom).
 
-The plan, with the evidence behind it, is in [PLAN.md](PLAN.md) (Korean). Parts made by others are listed in [THIRD_PARTY.md](THIRD_PARTY.md). studlog is an independent project and is not affiliated with Roblox.
+The plan, with the evidence behind it, is in [PLAN.md](PLAN.md) (Korean). studlog is an independent project and is not affiliated with Roblox.
+
+## License
+
+[MIT](LICENSE). Parts made by others keep their own terms, listed in [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -17,3 +17,7 @@ Studio에서 파일 두 개를 꺼내는 방법은 이렇습니다.
 - **예전 저장본:** Window > Version History를 열고, 예전 버전의 ⋮ 메뉴에서 Open Local Copy를 누른 다음, 열린 사본을 같은 방법으로 저장합니다.
 
 명령줄 사용법, 한계, 개발 방법은 [영어 README](README.md)에 있습니다.
+
+## 라이선스
+
+[MIT](LICENSE)입니다. 다른 사람이 만든 부분은 [THIRD_PARTY.md](THIRD_PARTY.md)에 적힌 조건을 따릅니다.

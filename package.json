@@ -3,6 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "See what changed between two saved Roblox places. Runs in your browser, files never leave your computer.",
+  "license": "MIT",
   "type": "module",
   "bin": { "studlog": "bin/studlog.js" },
   "engines": { "node": ">=22.15" },
