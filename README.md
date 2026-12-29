@@ -22,14 +22,21 @@ To get two files out of Roblox Studio:
 
 ## Command line
 
-Needs Node.js 22.15 or newer.
+Needs [Node.js](https://nodejs.org) and one file, [`dist/studlog-cli.mjs`](dist/studlog-cli.mjs). There is nothing to install with it. Tested with Node.js 22.
 
 ```
-npm install
-node bin/studlog.js older.rbxl newer.rbxl
+node dist/studlog-cli.mjs older.rbxl newer.rbxl
 ```
 
 `--json` prints everything as JSON, `--no-code` leaves out script lines, `--lang ko` writes the report in Korean, and `--strict` exits with code 1 when something marked `(!)` turns up. Example files are in `examples/`.
+
+### Reporting a problem without sharing your game
+
+```
+node dist/studlog-cli.mjs --stats older.rbxl newer.rbxl
+```
+
+`--stats` prints only counts, timings, Roblox's own class and property names, and error codes. It leaves out script text, object names, property values, attribute and tag names, and file names. It also takes a single file, which it checks against itself.
 
 ## What it does with the details
 
@@ -47,14 +54,16 @@ node bin/studlog.js older.rbxl newer.rbxl
 
 ## Development
 
+Needs Node.js 22.15 or newer.
+
 ```
 npm install
-npm test          # 59 tests
-npm run build     # writes dist/studlog.html
+npm test
+npm run build     # writes dist/studlog.html and dist/studlog-cli.mjs
 node scripts/bench.js 100000
 ```
 
-The tests read files that Roblox Studio wrote, compare the binary reader with Studio's own XML of the same places, edit real places and check that exactly the edit is reported, feed in damaged files, and click through the built page in a simulated browser. After changing anything in `src/`, run the build before the page tests, because they use `dist/`.
+The tests read files that Roblox Studio wrote, compare the binary reader with Studio's own XML of the same places, edit real places and check that exactly the edit is reported, feed in damaged files, and click through the built page in a simulated browser. After changing anything in `src/`, run the build before the tests, because some of them use `dist/`.
 
 `src/reflection.js` holds enum names. To refresh it for a new Studio version, run `node scripts/gen-reflection.js` with `database.json` from [rbx-dom](https://github.com/rojo-rbx/rbx-dom).
 

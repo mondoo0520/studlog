@@ -1,0 +1,4 @@
+# Place files are binary; a changed line ending would damage them.
+*.rbxl binary
+*.rbxm binary
+dist/* -text

@@ -10,8 +10,8 @@ const MAX_CHUNK = 1 << 30;
 
 /** An error whose code the interface can translate. */
 export class PlaceError extends Error {
-  constructor(code, message) {
-    super(message);
+  constructor(code, message, cause) {
+    super(message, cause ? { cause } : undefined);
     this.code = code;
   }
 }
@@ -270,7 +270,7 @@ export function parsePlace(input) {
     return read(r);
   } catch (e) {
     if (e instanceof PlaceError) throw e;
-    throw new PlaceError('damaged', `The file looks damaged or cut short (${e.message}).`);
+    throw new PlaceError('damaged', `The file looks damaged or cut short (${e.message}).`, e);
   }
 }
 

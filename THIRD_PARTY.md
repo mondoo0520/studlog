@@ -2,7 +2,7 @@
 
 | What | Where | License |
 | --- | --- | --- |
-| [fzstd](https://github.com/101arrowz/fzstd) 0.1.1, unpacks Zstandard data | bundled in `dist/studlog.html` | MIT, copyright (c) 2020 Arjun Barrett |
+| [fzstd](https://github.com/101arrowz/fzstd) 0.1.1, unpacks Zstandard data | bundled in `dist/studlog.html` and `dist/studlog-cli.mjs` | MIT, copyright (c) 2020 Arjun Barrett |
 | Enum and property names from the [rbx-dom](https://github.com/rojo-rbx/rbx-dom) reflection database | `src/reflection.js` | MIT, copyright (c) 2018-2025 The Rojo Developers |
 | Places and models from [rbx-test-files](https://github.com/rojo-rbx/rbx-test-files) | `test/fixtures/`, and the base of `examples/` | MIT, see `test/fixtures/LICENSE.txt` |
 

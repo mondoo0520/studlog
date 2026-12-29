@@ -1,10 +1,12 @@
-// Packs everything into one HTML file that works from disk, with no network access.
+// Packs everything into one HTML file that works from disk with no network access,
+// and the command line into one file that needs only Node.js.
 import { build } from 'esbuild';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
 const bundle = async (entry) => {
-  const r = await build({ entryPoints: [at(entry).pathname], bundle: true, format: 'iife', target: 'es2022', charset: 'utf8', legalComments: 'none', write: false });
+  const r = await build({ entryPoints: [fileURLToPath(at(entry))], bundle: true, format: 'iife', target: 'es2022', charset: 'utf8', legalComments: 'none', write: false });
   return r.outputFiles[0].text;
 };
 /** Keeps "</script" inside a string from ending the script element. */
@@ -26,6 +28,11 @@ const html = readFileSync(at('src/index.html'), 'utf8')
   .replace('<!--CSP-->', () => csp)
   .replace('/*STYLE*/', () => readFileSync(at('src/style.css'), 'utf8'))
   .replace('/*SCRIPT*/', () => safe(script));
+await build({
+  entryPoints: [fileURLToPath(at('bin/studlog.js'))], outfile: fileURLToPath(at('dist/studlog-cli.mjs')),
+  bundle: true, platform: 'node', format: 'esm', target: 'node18', charset: 'utf8', legalComments: 'none',
+});
+console.log('dist/studlog-cli.mjs');
 mkdirSync(at('dist/'), { recursive: true });
 writeFileSync(at('dist/studlog.html'), html);
 console.log(`dist/studlog.html ${(html.length / 1024).toFixed(0)} KB`);
