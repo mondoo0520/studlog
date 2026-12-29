@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>studlog</title>
+<meta name="claude:search" content="Compares two saved Roblox place files and lists what changed: scripts line by line, objects added, removed, moved or renamed, and properties before and after. A person drops in an older and a newer .rbxl file. Yellow building-brick look with a list of changes below. Also known as a place diff or version compare tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--CSP-->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <strong class="brand">studlog</strong>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" lang="en">English</button>
+      <button type="button" id="lang-ko" lang="ko">한국어</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <h1 data-t="title"></h1>
+    <p class="intro" data-t="intro"></p>
+    <div class="plates">
+      <label class="plate" id="plate-before"><input type="file" id="file-before" accept=".rbxl,.rbxm"><b data-t="before"></b><span class="file"></span><small></small></label>
+      <button type="button" id="swap" data-title="swap"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <label class="plate" id="plate-after"><input type="file" id="file-after" accept=".rbxl,.rbxm"><b data-t="after"></b><span class="file"></span><small></small></label>
+    </div>
+    <div class="under">
+      <p data-t="privacy"></p>
+      <button type="button" id="example" data-t="example"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p id="status" role="status"></p>
+  <div id="result"></div>
+  <details id="how"><summary data-t="howTitle"></summary><ol></ol></details>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

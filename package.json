@@ -1,0 +1,16 @@
+{
+  "name": "studlog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "See what changed between two saved Roblox places. Runs in your browser, files never leave your computer.",
+  "type": "module",
+  "bin": { "studlog": "bin/studlog.js" },
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "example": "node scripts/make-example.js",
+    "build": "node scripts/build.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": { "fzstd": "0.1.1" },
+  "devDependencies": { "esbuild": "0.28.2", "jsdom": "31.3.0" }
+}
